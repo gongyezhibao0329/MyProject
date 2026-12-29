@@ -16,6 +16,7 @@ internal static class Program
     private static void Main()
     {
         ApplicationConfiguration.Initialize();
+        //AntdUI.Config.DpiMode = AntdUI.DpiMode.Compatible;
 
         AppSettings.Current = AppSettings.Load(); // 启动时加载设置
 

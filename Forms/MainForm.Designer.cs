@@ -33,6 +33,7 @@ partial class MainForm
         btnRun.Size = new Size(94, 56);
         btnRun.TabIndex = 3;
         btnRun.Text = "button1";
+        btnRun.Click += BtnRun_Click;
         // 
         // rtbLog
         // 
@@ -57,7 +58,8 @@ partial class MainForm
         // 
         // MainForm
         // 
-        AutoScaleMode = AutoScaleMode.None;
+        //AutoScaleDimensions = new SizeF(9F, 20F);
+        AutoScaleMode = AutoScaleMode.Dpi;
         ClientSize = new Size(1902, 1033);
         Controls.Add(dgvData);
         Controls.Add(rtbLog);

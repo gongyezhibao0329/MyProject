@@ -33,6 +33,8 @@ public partial class MainForm : AntdUI.BaseForm
         UpdateRunButtonState();
         LogService.LogAppended += OnLogAppended;
         LogService.Info("主窗体已加载");
+        LogService.Error("主窗体已加载");
+        LogService.Mes("主窗体已加载","");
 
         Shown += MainForm_Shown;
     }
