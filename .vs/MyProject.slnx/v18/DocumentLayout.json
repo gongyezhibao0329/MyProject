@@ -3,68 +3,24 @@
   "WorkspaceRootPath": "D:\\source\\repos\\MyProject\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{D17189B9-4484-17C2-6272-5467C2AAFC79}|MyProject.csproj|d:\\source\\repos\\myproject\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D17189B9-4484-17C2-6272-5467C2AAFC79}|MyProject.csproj|solutionrelative:mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{29724FF2-C964-21D5-23A6-E379B1191629}|MyProject.UI.csproj|d:\\source\\repos\\myproject\\forms\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{29724FF2-C964-21D5-23A6-E379B1191629}|MyProject.UI.csproj|solutionrelative:forms\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D17189B9-4484-17C2-6272-5467C2AAFC79}|MyProject.csproj|d:\\source\\repos\\myproject\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{D17189B9-4484-17C2-6272-5467C2AAFC79}|MyProject.csproj|solutionrelative:mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+      "AbsoluteMoniker": "D:0:0:{29724FF2-C964-21D5-23A6-E379B1191629}|MyProject.UI.csproj|d:\\source\\repos\\myproject\\forms\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{29724FF2-C964-21D5-23A6-E379B1191629}|MyProject.UI.csproj|solutionrelative:forms\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D17189B9-4484-17C2-6272-5467C2AAFC79}|MyProject.csproj|d:\\source\\repos\\myproject\\data\\cellinforepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D17189B9-4484-17C2-6272-5467C2AAFC79}|MyProject.csproj|solutionrelative:data\\cellinforepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{29724FF2-C964-21D5-23A6-E379B1191629}|MyProject.UI.csproj|d:\\source\\repos\\myproject\\myproject.ui.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{29724FF2-C964-21D5-23A6-E379B1191629}|MyProject.UI.csproj|solutionrelative:myproject.ui.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D17189B9-4484-17C2-6272-5467C2AAFC79}|MyProject.csproj|d:\\source\\repos\\myproject\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D17189B9-4484-17C2-6272-5467C2AAFC79}|MyProject.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{29724FF2-C964-21D5-23A6-E379B1191629}|MyProject.UI.csproj|d:\\source\\repos\\myproject\\forms\\splashform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{29724FF2-C964-21D5-23A6-E379B1191629}|MyProject.UI.csproj|solutionrelative:forms\\splashform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D17189B9-4484-17C2-6272-5467C2AAFC79}|MyProject.csproj|d:\\source\\repos\\myproject\\settings\\appsettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D17189B9-4484-17C2-6272-5467C2AAFC79}|MyProject.csproj|solutionrelative:settings\\appsettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D17189B9-4484-17C2-6272-5467C2AAFC79}|MyProject.csproj|d:\\source\\repos\\myproject\\layout\\autosizeformhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D17189B9-4484-17C2-6272-5467C2AAFC79}|MyProject.csproj|solutionrelative:layout\\autosizeformhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A5E47B0C-A3A0-4A92-BB8C-9648C2BB76FD}|MyProject.csproj|D:\\source\\repos\\MyProject\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{A5E47B0C-A3A0-4A92-BB8C-9648C2BB76FD}|MyProject.csproj|solutionrelative:mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D17189B9-4484-17C2-6272-5467C2AAFC79}|MyProject.csproj|d:\\source\\repos\\myproject\\mainform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D17189B9-4484-17C2-6272-5467C2AAFC79}|MyProject.csproj|solutionrelative:mainform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A5E47B0C-A3A0-4A92-BB8C-9648C2BB76FD}|MyProject.csproj|D:\\source\\repos\\MyProject\\splashform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{A5E47B0C-A3A0-4A92-BB8C-9648C2BB76FD}|MyProject.csproj|solutionrelative:splashform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D17189B9-4484-17C2-6272-5467C2AAFC79}|MyProject.csproj|d:\\source\\repos\\myproject\\data\\databasesettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D17189B9-4484-17C2-6272-5467C2AAFC79}|MyProject.csproj|solutionrelative:data\\databasesettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D17189B9-4484-17C2-6272-5467C2AAFC79}|MyProject.csproj|d:\\source\\repos\\myproject\\logging\\logservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D17189B9-4484-17C2-6272-5467C2AAFC79}|MyProject.csproj|solutionrelative:logging\\logservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D17189B9-4484-17C2-6272-5467C2AAFC79}|MyProject.csproj|d:\\source\\repos\\myproject\\logging\\logentry.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D17189B9-4484-17C2-6272-5467C2AAFC79}|MyProject.csproj|solutionrelative:logging\\logentry.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D17189B9-4484-17C2-6272-5467C2AAFC79}|MyProject.csproj|d:\\source\\repos\\myproject\\logging\\logtype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D17189B9-4484-17C2-6272-5467C2AAFC79}|MyProject.csproj|solutionrelative:logging\\logtype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D17189B9-4484-17C2-6272-5467C2AAFC79}|MyProject.csproj|d:\\source\\repos\\myproject\\splashform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D17189B9-4484-17C2-6272-5467C2AAFC79}|MyProject.csproj|solutionrelative:splashform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D17189B9-4484-17C2-6272-5467C2AAFC79}|MyProject.csproj|d:\\source\\repos\\myproject\\splashform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D17189B9-4484-17C2-6272-5467C2AAFC79}|MyProject.csproj|solutionrelative:splashform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D17189B9-4484-17C2-6272-5467C2AAFC79}|MyProject.csproj|d:\\source\\repos\\myproject\\myproject.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
-      "RelativeMoniker": "D:0:0:{D17189B9-4484-17C2-6272-5467C2AAFC79}|MyProject.csproj|solutionrelative:myproject.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+      "AbsoluteMoniker": "D:0:0:{29724FF2-C964-21D5-23A6-E379B1191629}|MyProject.UI.csproj|d:\\source\\repos\\myproject\\forms\\splashform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{29724FF2-C964-21D5-23A6-E379B1191629}|MyProject.UI.csproj|solutionrelative:forms\\splashform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -74,222 +30,74 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 13,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "AppSettings.cs",
-              "DocumentMoniker": "D:\\source\\repos\\MyProject\\Settings\\AppSettings.cs",
-              "RelativeDocumentMoniker": "Settings\\AppSettings.cs",
-              "ToolTip": "D:\\source\\repos\\MyProject\\Settings\\AppSettings.cs",
-              "RelativeToolTip": "Settings\\AppSettings.cs",
-              "ViewState": "AgIAADYAAAAAAAAAAAAowEcAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-26T13:59:15.462Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "AutoSizeFormHelper.cs",
-              "DocumentMoniker": "D:\\source\\repos\\MyProject\\Layout\\AutoSizeFormHelper.cs",
-              "RelativeDocumentMoniker": "Layout\\AutoSizeFormHelper.cs",
-              "ToolTip": "D:\\source\\repos\\MyProject\\Layout\\AutoSizeFormHelper.cs",
-              "RelativeToolTip": "Layout\\AutoSizeFormHelper.cs",
-              "ViewState": "AgIAADYBAAAAAAAAAAAkwEwBAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-26T13:50:16.599Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "MainForm.cs [\u8BBE\u8BA1]",
-              "DocumentMoniker": "D:\\source\\repos\\MyProject\\MainForm.cs",
-              "RelativeDocumentMoniker": "MainForm.cs",
-              "ToolTip": "D:\\source\\repos\\MyProject\\MainForm.cs [\u8BBE\u8BA1]",
-              "RelativeToolTip": "MainForm.cs [\u8BBE\u8BA1]",
+              "Title": "MainForm.cs",
+              "DocumentMoniker": "D:\\source\\repos\\MyProject\\Forms\\MainForm.cs",
+              "RelativeDocumentMoniker": "Forms\\MainForm.cs",
+              "ToolTip": "D:\\source\\repos\\MyProject\\Forms\\MainForm.cs",
+              "RelativeToolTip": "Forms\\MainForm.cs",
+              "ViewState": "AgIAAPoAAAAAAAAAAAAAAAsBAAAHAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-26T08:18:41.474Z",
-              "EditorCaption": " [\u8BBE\u8BA1]",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "CellInfoRepository.cs",
-              "DocumentMoniker": "D:\\source\\repos\\MyProject\\Data\\CellInfoRepository.cs",
-              "RelativeDocumentMoniker": "Data\\CellInfoRepository.cs",
-              "ToolTip": "D:\\source\\repos\\MyProject\\Data\\CellInfoRepository.cs",
-              "RelativeToolTip": "Data\\CellInfoRepository.cs",
-              "ViewState": "AgIAACoAAAAAAAAAAAAgwDAAAAAuAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-26T07:52:56.342Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "DatabaseSettings.cs",
-              "DocumentMoniker": "D:\\source\\repos\\MyProject\\Data\\DatabaseSettings.cs",
-              "RelativeDocumentMoniker": "Data\\DatabaseSettings.cs",
-              "ToolTip": "D:\\source\\repos\\MyProject\\Data\\DatabaseSettings.cs",
-              "RelativeToolTip": "Data\\DatabaseSettings.cs",
-              "ViewState": "AgIAAAgAAAAAAAAAAAAAwBYAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-26T07:52:43.829Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "LogService.cs",
-              "DocumentMoniker": "D:\\source\\repos\\MyProject\\Logging\\LogService.cs",
-              "RelativeDocumentMoniker": "Logging\\LogService.cs",
-              "ToolTip": "D:\\source\\repos\\MyProject\\Logging\\LogService.cs",
-              "RelativeToolTip": "Logging\\LogService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAxAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-25T14:35:54.234Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "LogEntry.cs",
-              "DocumentMoniker": "D:\\source\\repos\\MyProject\\Logging\\LogEntry.cs",
-              "RelativeDocumentMoniker": "Logging\\LogEntry.cs",
-              "ToolTip": "D:\\source\\repos\\MyProject\\Logging\\LogEntry.cs",
-              "RelativeToolTip": "Logging\\LogEntry.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB0AAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-25T14:34:22.01Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "LogType.cs",
-              "DocumentMoniker": "D:\\source\\repos\\MyProject\\Logging\\LogType.cs",
-              "RelativeDocumentMoniker": "Logging\\LogType.cs",
-              "ToolTip": "D:\\source\\repos\\MyProject\\Logging\\LogType.cs",
-              "RelativeToolTip": "Logging\\LogType.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-25T14:34:06.212Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "MainForm.cs [\u8BBE\u8BA1]",
-              "DocumentMoniker": "D:\\source\\repos\\MyProject\\MainForm.cs",
-              "RelativeDocumentMoniker": "MainForm.cs",
-              "ToolTip": "D:\\source\\repos\\MyProject\\MainForm.cs [\u8BBE\u8BA1]",
-              "RelativeToolTip": "MainForm.cs [\u8BBE\u8BA1]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-25T12:56:19.032Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "SplashForm.cs [\u8BBE\u8BA1]",
-              "DocumentMoniker": "D:\\source\\repos\\MyProject\\SplashForm.cs",
-              "RelativeDocumentMoniker": "SplashForm.cs",
-              "ToolTip": "D:\\source\\repos\\MyProject\\SplashForm.cs [\u8BBE\u8BA1]",
-              "RelativeToolTip": "SplashForm.cs [\u8BBE\u8BA1]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-25T12:56:04.379Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "SplashForm.Designer.cs",
-              "DocumentMoniker": "D:\\source\\repos\\MyProject\\SplashForm.Designer.cs",
-              "RelativeDocumentMoniker": "SplashForm.Designer.cs",
-              "ToolTip": "D:\\source\\repos\\MyProject\\SplashForm.Designer.cs",
-              "RelativeToolTip": "SplashForm.Designer.cs",
-              "ViewState": "AgIAAAcAAAAAAAAAAAA9wC8AAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-25T12:47:30.656Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "SplashForm.cs",
-              "DocumentMoniker": "D:\\source\\repos\\MyProject\\SplashForm.cs",
-              "RelativeDocumentMoniker": "SplashForm.cs",
-              "ToolTip": "D:\\source\\repos\\MyProject\\SplashForm.cs",
-              "RelativeToolTip": "SplashForm.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-25T12:47:15.01Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "MainForm.Designer.cs",
-              "DocumentMoniker": "D:\\source\\repos\\MyProject\\MainForm.Designer.cs",
-              "RelativeDocumentMoniker": "MainForm.Designer.cs",
-              "ToolTip": "D:\\source\\repos\\MyProject\\MainForm.Designer.cs",
-              "RelativeToolTip": "MainForm.Designer.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAE0AAAACAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-25T12:46:50.717Z",
+              "WhenOpened": "2026-12-29T12:52:57.311Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "MainForm.cs",
-              "DocumentMoniker": "D:\\source\\repos\\MyProject\\MainForm.cs",
-              "RelativeDocumentMoniker": "MainForm.cs",
-              "ToolTip": "D:\\source\\repos\\MyProject\\MainForm.cs",
-              "RelativeToolTip": "MainForm.cs",
-              "ViewState": "AgIAAGUAAAAAAAAAAAAYwG4AAAANAAAAAAAAAA==",
+              "Title": "MainForm.cs [\u8BBE\u8BA1]",
+              "DocumentMoniker": "D:\\source\\repos\\MyProject\\Forms\\MainForm.cs",
+              "RelativeDocumentMoniker": "Forms\\MainForm.cs",
+              "ToolTip": "D:\\source\\repos\\MyProject\\Forms\\MainForm.cs [\u8BBE\u8BA1]",
+              "RelativeToolTip": "Forms\\MainForm.cs [\u8BBE\u8BA1]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-25T12:44:53.525Z",
+              "WhenOpened": "2026-12-29T12:42:45.953Z",
+              "EditorCaption": " [\u8BBE\u8BA1]",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MyProject.UI",
+              "DocumentMoniker": "D:\\source\\repos\\MyProject\\MyProject.UI.csproj",
+              "RelativeDocumentMoniker": "MyProject.UI.csproj",
+              "ToolTip": "D:\\source\\repos\\MyProject\\MyProject.UI.csproj",
+              "RelativeToolTip": "MyProject.UI.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-12-27T12:32:04.622Z",
+              "EditorCaption": "",
+              "OwnerCaption": "MyProject.UI"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "SplashForm.Designer.cs",
+              "DocumentMoniker": "D:\\source\\repos\\MyProject\\Forms\\SplashForm.Designer.cs",
+              "RelativeDocumentMoniker": "Forms\\SplashForm.Designer.cs",
+              "ToolTip": "D:\\source\\repos\\MyProject\\Forms\\SplashForm.Designer.cs",
+              "RelativeToolTip": "Forms\\SplashForm.Designer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-27T12:31:22.064Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "MyProject",
-              "DocumentMoniker": "D:\\source\\repos\\MyProject\\MyProject.csproj",
-              "RelativeDocumentMoniker": "MyProject.csproj",
-              "ToolTip": "D:\\source\\repos\\MyProject\\MyProject.csproj",
-              "RelativeToolTip": "MyProject.csproj",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-12-25T12:43:40.534Z",
-              "OwnerCaption": "MyProject"
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "Program.cs",
-              "DocumentMoniker": "D:\\source\\repos\\MyProject\\Program.cs",
-              "RelativeDocumentMoniker": "Program.cs",
-              "ToolTip": "D:\\source\\repos\\MyProject\\Program.cs",
-              "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAADkAAAABAAAAAAAAAA==",
+              "Title": "SplashForm.cs",
+              "DocumentMoniker": "D:\\source\\repos\\MyProject\\Forms\\SplashForm.cs",
+              "RelativeDocumentMoniker": "Forms\\SplashForm.cs",
+              "ToolTip": "D:\\source\\repos\\MyProject\\Forms\\SplashForm.cs",
+              "RelativeToolTip": "Forms\\SplashForm.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAswAIAAAAVAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-25T12:28:27.803Z",
+              "WhenOpened": "2026-12-27T12:30:58.699Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             }

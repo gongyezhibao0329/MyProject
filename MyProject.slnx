@@ -1,3 +1,4 @@
 <Solution>
-  <Project Path="MyProject.csproj" />
+  <Project Path="../MyProject.Business/MyProject.Business.csproj" Id="11b46f0b-eac1-455d-b188-e41eae2a04bf" />
+  <Project Path="MyProject.UI.csproj" />
 </Solution>

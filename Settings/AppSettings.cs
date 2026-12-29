@@ -1,8 +1,8 @@
 ﻿using System.Text.Json;
 using System.Text.Json.Serialization;
-using MyProject.Logging;
+using MyProject.Business.Logging; // 原来 MyProject.Logging 改成 Business
 
-namespace MyProject.Settings;
+namespace MyProject.UI.Settings;  // 原来 MyProject.Settings 改成 UI.Settings
 
 /// <summary>
 /// 程序持久化设置。当前只保存窗体状态，后续可扩展刷新频率、最大行数等。

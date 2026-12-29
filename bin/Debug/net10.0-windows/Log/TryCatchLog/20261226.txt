@@ -1,2 +1,0 @@
-﻿[2026-12-26 00:32:08] [Exception] 测试异常
-System.Exception: 测试堆栈

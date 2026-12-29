@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "/JVrlYlpItU=",
+  "dgSpecHash": "4CYZbpBL7u4=",
   "success": true,
-  "projectFilePath": "D:\\source\\repos\\MyProject\\MyProject.csproj",
+  "projectFilePath": "D:\\source\\repos\\MyProject\\MyProject.UI.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\海\\.nuget\\packages\\antdui\\2.5.2\\antdui.2.5.2.nupkg.sha512",
     "C:\\Users\\海\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\10.0.16\\microsoft.extensions.dependencyinjection.abstractions.10.0.16.nupkg.sha512",

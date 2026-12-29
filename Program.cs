@@ -1,10 +1,12 @@
+using MyProject.Business.Logging;
+
+using MyProject.UI.Forms;
+using MyProject.UI.Settings;
 using System.Diagnostics;
 using System.Threading;
 using System.Windows.Forms;
-using MyProject.Logging;
-using MyProject.Settings;
 
-namespace MyProject;
+namespace MyProject.UI;
 
 internal static class Program
 {
@@ -15,7 +17,7 @@ internal static class Program
     {
         ApplicationConfiguration.Initialize();
 
-        AppSettings.Current = AppSettings.Load(); // 启动时加载设置，后续窗体统一从 Current 读取
+        AppSettings.Current = AppSettings.Load(); // 启动时加载设置
 
         using var mutex = new Mutex(
             initiallyOwned: true,
