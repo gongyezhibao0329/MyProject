@@ -3,16 +3,16 @@
   "WorkspaceRootPath": "D:\\source\\repos\\MyProject\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{29724FF2-C964-21D5-23A6-E379B1191629}|MyProject.UI.csproj|d:\\source\\repos\\myproject\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{29724FF2-C964-21D5-23A6-E379B1191629}|MyProject.UI.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{29724FF2-C964-21D5-23A6-E379B1191629}|MyProject.UI.csproj|d:\\source\\repos\\myproject\\forms\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{29724FF2-C964-21D5-23A6-E379B1191629}|MyProject.UI.csproj|solutionrelative:forms\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{29724FF2-C964-21D5-23A6-E379B1191629}|MyProject.UI.csproj|D:\\source\\repos\\MyProject\\forms\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{29724FF2-C964-21D5-23A6-E379B1191629}|MyProject.UI.csproj|solutionrelative:forms\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29724FF2-C964-21D5-23A6-E379B1191629}|MyProject.UI.csproj|d:\\source\\repos\\myproject\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{29724FF2-C964-21D5-23A6-E379B1191629}|MyProject.UI.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{29724FF2-C964-21D5-23A6-E379B1191629}|MyProject.UI.csproj|d:\\source\\repos\\myproject\\logging\\loguirenderer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -51,7 +51,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 6,
           "Children": [
             {
               "$type": "Document",
@@ -64,7 +64,6 @@
               "ViewState": "AgIAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-29T14:32:05.902Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -78,7 +77,6 @@
               "ViewState": "AgIAAAsAAAAAAAAAAAAAwBIAAAAoAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-29T14:15:57.775Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -92,7 +90,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-29T14:15:56.748Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -106,12 +103,11 @@
               "ViewState": "AgIAACwAAAAAAAAAAAAcwDQAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-29T14:15:44.601Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "Program.cs",
               "DocumentMoniker": "D:\\source\\repos\\MyProject\\Program.cs",
               "RelativeDocumentMoniker": "Program.cs",
@@ -120,7 +116,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAZAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-29T14:07:44.51Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -131,7 +126,7 @@
               "RelativeDocumentMoniker": "Forms\\MainForm.Designer.cs",
               "ToolTip": "D:\\source\\repos\\MyProject\\Forms\\MainForm.Designer.cs",
               "RelativeToolTip": "Forms\\MainForm.Designer.cs",
-              "ViewState": "AgIAACwAAAAAAAAAAAAgwD0AAAApAAAAAAAAAA==",
+              "ViewState": "AgIAABMAAAAAAAAAAABHwBQAAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-29T14:05:08.856Z",
               "EditorCaption": "",
@@ -139,13 +134,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "MainForm.cs",
               "DocumentMoniker": "D:\\source\\repos\\MyProject\\Forms\\MainForm.cs",
               "RelativeDocumentMoniker": "Forms\\MainForm.cs",
               "ToolTip": "D:\\source\\repos\\MyProject\\Forms\\MainForm.cs",
               "RelativeToolTip": "Forms\\MainForm.cs",
-              "ViewState": "AgIAAO4BAAAAAAAAAAAawPUBAAAjAAAAAAAAAA==",
+              "ViewState": "AgIAAGoAAAAAAAAAAAAQwHsAAAAkAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-29T12:52:57.311Z",
               "EditorCaption": "",
@@ -153,7 +148,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 1,
               "Title": "MainForm.cs [\u8BBE\u8BA1]",
               "DocumentMoniker": "D:\\source\\repos\\MyProject\\Forms\\MainForm.cs",
               "RelativeDocumentMoniker": "Forms\\MainForm.cs",
@@ -175,7 +170,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAASAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
               "WhenOpened": "2026-12-27T12:32:04.622Z",
-              "EditorCaption": "",
               "OwnerCaption": "MyProject.UI"
             },
             {
@@ -189,7 +183,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAdAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-27T12:31:22.064Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {

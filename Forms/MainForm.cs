@@ -29,7 +29,11 @@ public partial class MainForm : AntdUI.BaseForm
     private readonly ICellInfoService _cellInfoService = new CellInfoService();
 
     // 日志颜色范围，用于日志裁剪后重新着色
-    private readonly List<(int Start, int Length, Color Color)> _logStyleRanges = new();
+    // 保存当前日志框中显示的日志及其颜色
+    private readonly List<LogDisplay> _visibleLogEntries = new();
+
+    // 当前日志框中的实际显示行数
+    private int _visibleLogLineCount;
 
     // 布局容器
     private TableLayoutPanel _mainLayout = null!;
@@ -108,12 +112,23 @@ public partial class MainForm : AntdUI.BaseForm
             Padding = new Padding(126, 50, 12, 16),
 
             Margin = Padding.Empty,
-            BackColor = Color.Transparent
+            BackColor = Color.Transparent,
+            
         };
 
+        btnRefresh = new AntdUI.Button
+        {
+            Name = "btnRefresh",
+            Text = "刷新数据",
+            Size = new Size(94, 52),
+            Location = new Point(122, 0),
+            Dock = DockStyle.None,
+            Radius = 5
+        };
         dgvData.Dock = DockStyle.Fill;
         dgvData.Margin = Padding.Empty;
 
+        _dataPanel.Controls.Add(btnRefresh);
         _dataPanel.Controls.Add(dgvData);
 
         // ----------------------------------------
@@ -242,7 +257,8 @@ public partial class MainForm : AntdUI.BaseForm
 
     private async void MainForm_Shown(object? sender, EventArgs e)
     {
-        
+        LogService.Info("主窗体加载完成");
+
         await LoadCellInfoAsync();
     }
 
@@ -276,7 +292,7 @@ public partial class MainForm : AntdUI.BaseForm
             LogService.Mes("裁剪前：MES日志", "");
 
             // 连续输出 200 条正常日志
-            for (int i = 0; i < 200; i++)
+            for (int i = 0; i < 50; i++)
             {
                 LogService.Info($"测试日志 {i + 1}");
                 await Task.Delay(100);
@@ -390,11 +406,24 @@ public partial class MainForm : AntdUI.BaseForm
         // 获取日志显示内容和颜色
         LogDisplay display = LogUiRenderer.Render(entry);
 
+        // 拼接换行符
         string textToAppend =
             display.Line + Environment.NewLine;
 
-        // 记录追加前的位置
-        int startIndex = rtbLog.Text.Length;
+        // 保存日志显示数据
+        _visibleLogEntries.Add(display);
+
+        // 统计这条日志占用的实际显示行数
+        int lineCount = textToAppend.Count(c => c == '\n');
+
+        _visibleLogLineCount += lineCount;
+
+        // 超过最大显示行数时，重新构建日志框
+        if (_visibleLogLineCount > MaxLogLines)
+        {
+            TrimLogLines();
+            return;
+        }
 
         // 创建文本配置
         var config = new TextOpConfig
@@ -406,173 +435,72 @@ public partial class MainForm : AntdUI.BaseForm
         // 追加文本时直接指定颜色
         rtbLog.AppendText(textToAppend, config);
 
-        // 保存颜色范围，供日志裁剪后恢复
-        _logStyleRanges.Add(
-            (startIndex, textToAppend.Length, display.Color));
-
         // 滚动到末尾
-        rtbLog.SetTextSelectionEnd = true;
-
-        // 检查日志数量
-        TrimLogLines();
+        rtbLog.ScrollToEnd();
     }
 
     /// <summary>
     /// 超过最大行数时，裁剪最早的日志
     /// </summary>
+    /// <summary>
+    /// 超过最大显示行数时，删除最早的日志并重建日志框
+    /// </summary>
     private void TrimLogLines()
     {
-        string text = rtbLog.Text;
-
-        int totalLines = text.Split('\n').Length - 1;
-
-        if (totalLines <= MaxLogLines)
+        // 从最早的日志开始删除，直到不超过最大显示行数
+        while (_visibleLogLineCount > MaxLogLines
+            && _visibleLogEntries.Count > 0)
         {
-            return;
+            LogDisplay firstEntry = _visibleLogEntries[0];
+
+            // 计算这条日志占用的显示行数
+            int lineCount =
+                (firstEntry.Line + Environment.NewLine)
+                .Count(c => c == '\n');
+
+            _visibleLogLineCount -= lineCount;
+
+            _visibleLogEntries.RemoveAt(0);
         }
 
-        int excess = totalLines - MaxLogLines;
+        // 清除 AntdUI Input 内部保存的历史样式
+        rtbLog.ClearStyle(false);
 
-        int cutIndex = FindCutIndex(text, excess);
+        // 清空原来的文本
+        rtbLog.Text = string.Empty;
 
-        if (cutIndex < 0)
+        // 重新追加保留的日志
+        foreach (LogDisplay display in _visibleLogEntries)
         {
-            return;
-        }
+            string textToAppend =
+                display.Line + Environment.NewLine;
 
-        // 保留裁剪后的文本
-        string keptText = text.Substring(cutIndex);
-
-        // 更新颜色范围，只保留未被裁剪的部分
-        var newRanges = new List<(int Start, int Length, Color Color)>();
-
-        foreach (var range in _logStyleRanges)
-        {
-            int rangeEnd = range.Start + range.Length;
-
-            // 整段日志已经被裁掉
-            if (rangeEnd <= cutIndex)
+            var config = new TextOpConfig
             {
-                continue;
-            }
+                Fore = display.Color,
+                Redraw = false
+            };
 
-            // 计算裁剪后剩余的起始位置
-            int newStart = Math.Max(0, range.Start - cutIndex);
-
-            // 计算裁剪后剩余的长度
-            int newLength = range.Length - Math.Max(0, cutIndex - range.Start);
-
-            if (newLength > 0)
-            {
-                newRanges.Add(
-                    (newStart, newLength, range.Color));
-            }
-        }
-
-        // 替换原来的颜色记录
-        _logStyleRanges.Clear();
-        _logStyleRanges.AddRange(newRanges);
-
-        // 重新设置文本
-        rtbLog.Text = keptText;
-
-        int length = rtbLog.Text.Length;
-
-        int[] testLengths =
-        {
-    1,
-    5,
-    10,
-    20,
-    24,
-    30,
-    50,
-    100
-};
-
-        foreach (int testLength in testLengths)
-        {
-            int start = 4400;
-
-            if (start + testLength > length)
-            {
-                continue;
-            }
-
-            bool result = rtbLog.SetStyle(
-                start,
-                testLength,
-                fore: Color.Red);
-
-            System.Diagnostics.Debug.WriteLine(
-                $"Start={start}, Length={testLength}, Result={result}");
-        }
-
-
-
-        // 恢复每段日志的颜色
-        foreach (var range in _logStyleRanges)
-        {
-            int textLength = rtbLog.Text.Length;
-
-            bool validRange =
-                range.Start >= 0 &&
-                range.Length > 0 &&
-                range.Start + range.Length <= textLength;
-
-            bool result = false;
-
-            if (validRange)
-            {
-                result = rtbLog.SetStyle(
-                    range.Start,
-                    range.Length,
-                    fore: range.Color);
-            }
-
-            string actualText = validRange
-                ? rtbLog.Text.Substring(range.Start, range.Length)
-                : "索引超出范围";
-
-            System.Diagnostics.Debug.WriteLine(
-                $"Start={range.Start}, " +
-                $"Length={range.Length}, " +
-                $"TextLength={textLength}, " +
-                $"Valid={validRange}, " +
-                $"Result={result}, " +
-                $"Text={actualText}");
+            rtbLog.AppendText(textToAppend, config);
         }
 
         // 滚动到末尾
         rtbLog.SetTextSelectionEnd = true;
+
+        // 所有日志追加完成后统一刷新
+        rtbLog.Invalidate();
+
+        rtbLog.ScrollToEnd();
     }
 
-    private static int FindCutIndex(
-        string text,
-        int linesToSkip)
-    {
-        int index = 0;
-
-        for (int i = 0; i < linesToSkip; i++)
-        {
-            int next = text.IndexOf('\n', index);
-
-            if (next < 0)
-            {
-                return -1;
-            }
-
-            index = next + 1;
-        }
-
-        return index;
-    }
+    
 
     // ----------------------------------------
     // 控件字段
     // ----------------------------------------
 
     private AntdUI.Button btnRun = null!;
+    private AntdUI.Button btnRefresh = null!;
     private AntdUI.Input rtbLog = null!;
     private AntdUI.Table dgvData = null!;
 }
