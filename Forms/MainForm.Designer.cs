@@ -33,7 +33,7 @@ partial class MainForm
         btnRun.Size = new Size(94, 56);
         btnRun.TabIndex = 0;
         btnRun.Text = "启动";
-        btnRun.Click += BtnRun_Click;
+        //btnRun.Click += BtnRun_Click;
         // 
         // rtbLog
         // 
@@ -54,6 +54,17 @@ partial class MainForm
         dgvData.Name = "dgvData";
         dgvData.Size = new Size(0, 0);
         dgvData.TabIndex = 2;
+        //
+        //  btnRefresh
+        //
+        btnRefresh = new AntdUI.Button();
+        btnRefresh.Name = "btnRefresh";
+        btnRefresh.Text = "刷新数据";
+        btnRefresh.Type = AntdUI.TTypeMini.Primary;
+        
+        btnRefresh.Size = new Size(94, 52);
+        btnRefresh.Radius = 5;
+        //btnRefresh.Click += BtnRefresh_Click;
         // 
         // MainForm
         // 
@@ -65,4 +76,6 @@ partial class MainForm
         Text = "注液机追溯系统";
         ResumeLayout(false);
     }
+
+    
 }

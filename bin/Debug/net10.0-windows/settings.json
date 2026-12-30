@@ -1,3 +1,5 @@
 {
-  "LastWindowState": "Maximized"
+  "LastWindowState": "Maximized",
+  "RefreshIntervalSeconds": 10,
+  "StopRefresh": true
 }

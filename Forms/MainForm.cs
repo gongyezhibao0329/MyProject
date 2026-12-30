@@ -9,6 +9,8 @@ using MyProject.UI.Settings;
 using System.Data;
 using System.Drawing;
 using System.Windows.Forms;
+using System.Globalization;
+using AntdUI.Svg;
 
 namespace MyProject.UI.Forms;
 
@@ -25,7 +27,8 @@ public partial class MainForm : AntdUI.BaseForm
 
     private bool _isRunning;
     private bool _isLoadingData;
-
+    private System.Windows.Forms.Timer _refreshTimer = null!;
+    private int _refreshIntervalSeconds = 30; // 当前生效的刷新间隔
     private readonly ICellInfoService _cellInfoService = new CellInfoService();
 
     // 日志颜色范围，用于日志裁剪后重新着色
@@ -40,6 +43,7 @@ public partial class MainForm : AntdUI.BaseForm
     private Panel _dataPanel = null!;
     private TableLayoutPanel _bottomLayout = null!;
     private Panel _reservedPanel = null!;
+    
 
     public MainForm()
     {
@@ -60,11 +64,13 @@ public partial class MainForm : AntdUI.BaseForm
 
         LogService.LogAppended += OnLogAppended;
 
-
+        _refreshTimer = new System.Windows.Forms.Timer();
+        _refreshTimer.Tick += RefreshTimer_Tick;
         Shown += MainForm_Shown;
 
         
     }
+
 
     /// <summary>
     /// 创建主窗体自适应布局
@@ -116,15 +122,9 @@ public partial class MainForm : AntdUI.BaseForm
             
         };
 
-        btnRefresh = new AntdUI.Button
-        {
-            Name = "btnRefresh",
-            Text = "刷新数据",
-            Size = new Size(94, 52),
-            Location = new Point(122, 0),
-            Dock = DockStyle.None,
-            Radius = 5
-        };
+        btnRefresh.Location = new Point(122, 0);
+        btnRefresh.Dock = DockStyle.None;
+
         dgvData.Dock = DockStyle.Fill;
         dgvData.Margin = Padding.Empty;
 
@@ -149,7 +149,116 @@ public partial class MainForm : AntdUI.BaseForm
             Margin = Padding.Empty,
             BackColor = Color.Transparent
         };
+        // ----------------------------------------
+        // 4. 刷新频率
+        // ----------------------------------------
+        lblRefreshInterval = new AntdUI.Label
+        {
+            Text = "刷新频率(秒):",
+            
+            BackColor = Color.Transparent,
+            Location = new Point(230, 16),
+            AutoSize = true
+        };
+        // ----------------------------------------
+        // 5. 刷新频率Input
+        // ----------------------------------------
+        nudRefreshInterval = new AntdUI.InputNumber
+        {
+            Location = new Point(320, 3),
+            Size = new Size(80, 46),
+            Minimum = 1m,
+            Maximum = 3600m,
+            Increment = 10m,
+            DecimalPlaces = 0,
+            Value = AppSettings.Current.RefreshIntervalSeconds
+        };
+        _dataPanel.Controls.Add(lblRefreshInterval); 
+        _dataPanel.Controls.Add(nudRefreshInterval);
+        // ----------------------------------------
+        // 6. 停止频率lable
+        // ----------------------------------------
+        lblStopRefresh = new AntdUI.Label
+        {
+            Name = "lblStopRefresh",
+            Text = "停止刷新",
+            Location = new Point(420, 16),
+            AutoSize = true
+        };
+        // ----------------------------------------
+        // 7. 停止频率switch
+        // ----------------------------------------
+        swStopRefresh = new AntdUI.Switch
+        {
+            Name = "swStopRefresh",
+            Location = new Point(482, 8),
+            Size = new Size(54, 36),
+            Checked = AppSettings.Current.StopRefresh // 从配置恢复上次状态，默认 false
+        };
 
+        _dataPanel.Controls.Add(lblStopRefresh);
+        _dataPanel.Controls.Add(swStopRefresh);
+        // ----------------------------------------
+        // 8. 筛选框Lable
+        // ----------------------------------------
+        lblSortField = new AntdUI.Label
+        {
+            Name = "lblSortField",
+            Text = "排序字段",
+            Location = new Point(570, 16),
+            AutoSize = true
+        };
+        // ----------------------------------------
+        // 9. 筛选框
+        // ----------------------------------------
+        cboSortField = new AntdUI.Select
+        {
+            Name = "cbSortField",
+            Location = new Point(635, 3),
+            Size = new Size(160, 48),
+            PlaceholderText = "默认倒序",
+        };
+        // ----------------------------------------
+        // 10. 正序排列按钮
+        // ----------------------------------------
+        btnSortAsc = new AntdUI.Button
+        {
+            Name = "btnSortAsc",
+            Text = "正序排列",
+            Location = new Point(790, 7),
+            Size = new Size(100, 40),
+            Radius = 5,
+            Type = AntdUI.TTypeMini.Default
+        };
+        // ----------------------------------------
+        // 11. 搜索框Input
+        // ----------------------------------------
+        txtSearch = new AntdUI.Input
+        {
+            Name = "txtSearch",
+            Location = new Point(900, 7),
+            Size = new Size(360, 40),
+            PlaceholderText = "输入 KeyName 搜索，回车确认",
+            AcceptsEnter = true
+        };
+        // ----------------------------------------
+        // 12. 查找按钮
+        // ----------------------------------------
+        btnSearch = new AntdUI.Button
+        {
+            Name = "btnSearch",
+            Text = "搜索",
+            Location = new Point(1270, 7),
+            Size = new Size(80, 40),
+            Radius = 5,
+            Type = AntdUI.TTypeMini.Primary
+        };
+
+        _dataPanel.Controls.Add(txtSearch);
+        _dataPanel.Controls.Add(btnSearch);
+        _dataPanel.Controls.Add(btnSortAsc);
+        _dataPanel.Controls.Add(lblSortField);
+        _dataPanel.Controls.Add(cboSortField);
         // 第一列：启动按钮，固定宽度 94
         _bottomLayout.ColumnStyles.Add(
             new ColumnStyle(SizeType.Absolute, 94F));
@@ -228,8 +337,71 @@ public partial class MainForm : AntdUI.BaseForm
         MinimumSize = new Size(
             MinimumClientSize.Width + (Width - ClientSize.Width),
             MinimumClientSize.Height + (Height - ClientSize.Height));
-
+        BindEvents();
         ResumeLayout(true);
+    }
+    private void BindEvents()
+    {
+        nudRefreshInterval.ValueChanged += NudRefreshInterval_ValueChanged;
+        swStopRefresh.CheckedChanged += SwStopRefresh_CheckedChanged;
+        cboSortField.SelectedValueChanged += CboSortField_SelectedValueChanged;
+        txtSearch.KeyPress += TxtSearch_KeyPress;
+        btnSearch.Click += BtnSearch_Click;
+        btnSortAsc.Click += BtnSortAsc_Click;
+        btnRun.Click += BtnRun_Click;
+        btnRefresh.Click += BtnRefresh_Click;
+    }
+
+    private void CboSortField_SelectedValueChanged(object? sender, AntdUI.ObjectNEventArgs e)
+    {
+        string? field = e.Value?.ToString();
+
+        if (string.IsNullOrEmpty(field))
+        {
+            LogService.Info("排序字段已清空，恢复默认排序");
+        }
+        else
+        {
+            LogService.Info($"排序字段切换为: {field}");
+        }
+
+        UpdateSortAscButtonEnabled(field); // 直接把事件里的值传进去，不等 SelectedValue 更新
+
+        _ = LoadCellInfoAsync();
+    }
+
+    private void SwStopRefresh_CheckedChanged(object sender, BoolEventArgs e)
+    {
+        AppSettings.Current.StopRefresh = e.Value;
+        if (e.Value)
+        {
+            StopRefreshTimer();
+            LogService.Info("定时刷新已停止");
+        }
+        else
+        {
+            StartRefreshTimer();
+            LogService.Info("定时刷新已恢复");
+        }
+    }
+
+    private async void BtnRefresh_Click(object? sender, EventArgs e)
+    {
+        if (_isLoadingData)
+        {
+            LogService.Info("数据表正在加载，请稍后......");
+            return;
+        }
+        LogService.Info("手动刷新数据表");
+        btnRefresh.Enabled = false;
+        try
+        {
+            await LoadCellInfoAsync();
+        }
+        finally
+        {
+            btnRefresh.Enabled = true;
+        }
     }
 
     // ----------------------------------------
@@ -250,6 +422,13 @@ public partial class MainForm : AntdUI.BaseForm
 
     protected override void OnFormClosed(FormClosedEventArgs e)
     {
+
+        if (_refreshTimer != null)
+        {
+            _refreshTimer.Stop();
+            _refreshTimer.Tick -= RefreshTimer_Tick;
+            _refreshTimer.Dispose();
+        }
         LogService.LogAppended -= OnLogAppended;
 
         base.OnFormClosed(e);
@@ -260,6 +439,13 @@ public partial class MainForm : AntdUI.BaseForm
         LogService.Info("主窗体加载完成");
 
         await LoadCellInfoAsync();
+
+        if (!swStopRefresh.Checked)
+        {
+            StartRefreshTimer();
+        }
+
+        
     }
 
     // ----------------------------------------
@@ -277,8 +463,10 @@ public partial class MainForm : AntdUI.BaseForm
 
         try
         {
+            string? sortColumn = cboSortField.SelectedValue?.ToString();
             CellInfoLoadResult result =
-                await _cellInfoService.LoadAsync(DefaultDataRows);
+                await _cellInfoService.LoadAsync(
+    DefaultDataRows, sortColumn, _sortAscending, _searchKeyword);
 
             if (IsDisposed)
             {
@@ -286,22 +474,12 @@ public partial class MainForm : AntdUI.BaseForm
             }
 
             BindCellInfo(result);
-            // 第一组：裁剪前测试
-            LogService.Info("裁剪前：正常日志");
-            LogService.Error("裁剪前：异常日志");
-            LogService.Mes("裁剪前：MES日志", "");
 
-            // 连续输出 200 条正常日志
-            for (int i = 0; i < 50; i++)
+            if (_isSearchMode && result.Data.Rows.Count == 0)
             {
-                LogService.Info($"测试日志 {i + 1}");
-                await Task.Delay(100);
+                LogService.Info($"未找到 KeyName 包含 \"{_searchKeyword}\" 的数据");
             }
 
-            // 第二组：裁剪后测试
-            LogService.Info("裁剪后：正常日志");
-            LogService.Error("裁剪后：异常日志");
-            LogService.Mes("裁剪后：MES日志", "");
 
         }
         catch (Exception ex)
@@ -346,6 +524,54 @@ public partial class MainForm : AntdUI.BaseForm
 
         dgvData.Columns = columns;
         dgvData.DataSource = result.Data;
+        FillSortFieldOptions(result.Data,result.ColumnComments);
+
+    }
+    private void FillSortFieldOptions(DataTable data, IReadOnlyDictionary<string, string> comments)
+    {
+        string? currentValue = cboSortField.SelectedValue?.ToString();
+
+        cboSortField.Items.Clear();
+
+        // 第一项固定为“无”，Tag 用空字符串，表示不选排序字段
+        cboSortField.Items.Add(new AntdUI.SelectItem("无", string.Empty));
+
+        foreach (DataColumn column in data.Columns)
+        {
+            if (column.DataType == typeof(DateTime) || column.DataType == typeof(DateTime?))
+            {
+                string display = comments.TryGetValue(column.ColumnName, out string? c)
+                    && !string.IsNullOrWhiteSpace(c)
+                    ? c
+                    : column.ColumnName;
+
+                cboSortField.Items.Add(new AntdUI.SelectItem(display, column.ColumnName));
+            }
+        }
+
+        // 尝试恢复上次选中项；没找到或之前就是“无”，就选第一项
+        bool restored = false;
+
+        if (!string.IsNullOrEmpty(currentValue))
+        {
+            for (int i = 0; i < cboSortField.Items.Count; i++)
+            {
+                if (cboSortField.Items[i] is AntdUI.SelectItem item
+                    && item.Tag?.ToString() == currentValue)
+                {
+                    cboSortField.SelectedIndex = i;
+                    restored = true;
+                    break;
+                }
+            }
+        }
+
+        if (!restored)
+        {
+            cboSortField.SelectedIndex = 0; // 选中“无”
+        }
+
+        UpdateSortAscButtonEnabled(cboSortField.SelectedValue?.ToString()); // 重建选项后同步按钮可用性
     }
 
     // ----------------------------------------
@@ -376,6 +602,159 @@ public partial class MainForm : AntdUI.BaseForm
             btnRun.Type = AntdUI.TTypeMini.Error;
             btnRun.BackColor = Color.Red;
         }
+    }
+    // ----------------------------------------
+    // 定时刷新
+    // ----------------------------------------
+
+    private async void RefreshTimer_Tick(object? sender, EventArgs e)
+    {
+        _refreshTimer.Stop(); // 先停，防止上一次加载未完成时再次触发
+
+        try
+        {
+            await LoadCellInfoAsync();
+        }
+        finally
+        {
+            StartRefreshTimer(); // 加载结束后按当前配置恢复定时器
+        }
+    }
+
+    private void StartRefreshTimer()
+    {
+        if (_refreshTimer == null || swStopRefresh.Checked)
+        {
+            return;
+        }
+
+        _refreshTimer.Stop();
+        _refreshTimer.Interval = _refreshIntervalSeconds * 1000;
+        _refreshTimer.Start();
+    }
+
+    private void StopRefreshTimer()
+    {
+        _refreshTimer?.Stop();
+    }
+
+    private void NudRefreshInterval_ValueChanged(object sender, AntdUI.DecimalEventArgs e)
+    {
+        int newInterval = (int)e.Value;
+        if (newInterval == _refreshIntervalSeconds)
+        {
+            return;
+        }
+
+        _refreshIntervalSeconds = newInterval;
+        AppSettings.Current.RefreshIntervalSeconds = newInterval;
+        StartRefreshTimer();
+        LogService.Info($"刷新频率已调整为 {newInterval} 秒");
+    }
+    //private void CboSortField_SelectedValueChanged(object? sender, object? value)
+    //{
+    //    string? field = value?.ToString();
+
+    //    if (string.IsNullOrEmpty(field))
+    //    {
+    //        LogService.Info("排序字段已清空，恢复默认排序");
+    //    }
+    //    else
+    //    {
+    //        LogService.Info($"排序字段切换为: {field}");
+    //    }
+
+    //    UpdateSortAscButtonEnabled(); // 立即同步按钮可用性，不等下一次刷新
+
+    //    _ = LoadCellInfoAsync(); // 立即按新排序刷新
+    //}
+
+    private void BtnSortAsc_Click(object? sender, EventArgs e)
+    {
+        _sortAscending = !_sortAscending;
+        UpdateSortAscButton();
+        LogService.Info($"排序方向切换为: {(_sortAscending ? "正序" : "默认")}");
+
+        _ = LoadCellInfoAsync(); // 立即按新方向刷新
+    }
+    private void TxtSearch_KeyPress(object? sender, KeyPressEventArgs e)
+    {
+        if (e.KeyChar == (char)Keys.Enter)
+        {
+            e.Handled = true;
+            _ = ExecuteSearchAsync();
+        }
+    }
+
+    private void BtnSearch_Click(object? sender, EventArgs e)
+    {
+        _ = ExecuteSearchAsync();
+    }
+
+    private async Task ExecuteSearchAsync()
+    {
+        if (_isLoadingData)
+        {
+            LogService.Info("数据表正在加载，请稍后......");
+            return;
+        }
+
+        string keyword = txtSearch.Text?.Trim() ?? string.Empty;
+
+        if (string.IsNullOrEmpty(keyword))
+        {
+            LogService.Info("搜索关键词为空，恢复全量数据");
+            _searchKeyword = string.Empty;
+            _isSearchMode = false;
+            await LoadCellInfoAsync();
+            return;
+        }
+
+        LogService.Info($"开始搜索 KeyName: {keyword}");
+        _searchKeyword = keyword;
+        _isSearchMode = true;
+
+        // 搜索后进入停止刷新状态
+        if (!swStopRefresh.Checked)
+        {
+            swStopRefresh.Checked = true; // 会触发 CheckedChanged，停止定时器并写日志
+        }
+        else
+        {
+            swStopRefresh.Checked = false; // 恢复定时刷新
+        }
+        await LoadCellInfoAsync();
+    }
+    private void UpdateSortAscButton()
+    {
+        if (_sortAscending)
+        {
+            btnSortAsc.Type = AntdUI.TTypeMini.Success;
+            btnSortAsc.BackColor = Color.Green;
+        }
+        else
+        {
+            btnSortAsc.Type = AntdUI.TTypeMini.Default;
+            btnSortAsc.DefaultBack = Color.Gray; // Default 模式下背景色走 DefaultBack
+            btnSortAsc.BackColor = Color.Gray;
+        }
+    }
+    /// <summary>
+    /// 根据当前是否选中了排序字段，同步“正序排列”按钮的可用性和颜色。
+    /// 选“无”或未选字段时禁用按钮并重置正序状态。
+    /// </summary>
+    private void UpdateSortAscButtonEnabled(string? sortColumn)
+    {
+        bool hasField = !string.IsNullOrEmpty(sortColumn);
+
+        btnSortAsc.Enabled = hasField;
+
+        if (!hasField)
+        {
+            _sortAscending = false;
+        }
+
+        UpdateSortAscButton();
     }
 
     // ----------------------------------------
@@ -503,4 +882,16 @@ public partial class MainForm : AntdUI.BaseForm
     private AntdUI.Button btnRefresh = null!;
     private AntdUI.Input rtbLog = null!;
     private AntdUI.Table dgvData = null!;
+    private AntdUI.Label lblRefreshInterval = null!;
+    private AntdUI.InputNumber nudRefreshInterval = null!;
+    private AntdUI.Switch swStopRefresh = null!;
+    private AntdUI.Label lblStopRefresh = null!;
+    private AntdUI.Label lblSortField = null!;
+    private AntdUI.Select cboSortField = null!;
+    private AntdUI.Button btnSortAsc = null!;
+    private bool _sortAscending = false; // false=默认(Id倒序或字段倒序)，true=正序
+    private AntdUI.Input txtSearch = null!;
+    private AntdUI.Button btnSearch = null!;
+    private string _searchKeyword = string.Empty; // 当前生效的搜索关键词
+    private bool _isSearchMode; // true=当前数据是搜索结果，停止定时刷新
 }

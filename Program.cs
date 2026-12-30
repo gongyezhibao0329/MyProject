@@ -43,7 +43,7 @@ internal static class Program
             Application.DoEvents();
 
             var stopwatch = Stopwatch.StartNew();
-            while (stopwatch.ElapsedMilliseconds < 1500)
+            while (stopwatch.ElapsedMilliseconds < 100)
             {
                 Application.DoEvents();
                 Thread.Sleep(30);

@@ -17,7 +17,7 @@ public sealed class AppSettings
         WriteIndented = true, // 缩进，方便现场人工查看和修改
         Converters = { new JsonStringEnumConverter() } // 枚举存成字符串，如 "Maximized"，不存数字
     };
-
+    
     /// <summary>
     /// 当前进程共享的设置实例，Program 启动时赋值。
     /// </summary>
@@ -27,7 +27,14 @@ public sealed class AppSettings
     /// 上次退出时的窗体状态，只保存 Maximized 或 Normal。
     /// </summary>
     public FormWindowState LastWindowState { get; set; } = FormWindowState.Normal;
-
+    /// <summary>
+    /// 数据表自动刷新间隔，单位秒，默认 30。
+    /// </summary>
+    public int RefreshIntervalSeconds { get; set; } = 30;
+    /// <summary>
+    /// 是否停止刷新，默认false,不停止
+    /// </summary>
+    public bool StopRefresh { get; set; } = false;
     /// <summary>
     /// 从 settings.json 读取设置。文件不存在或读取失败时返回默认设置，不阻塞启动。
     /// </summary>
