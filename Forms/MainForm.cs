@@ -1,4 +1,6 @@
-﻿using MyProject.Business.Contracts;
+﻿using Panel = System.Windows.Forms.Panel;
+using AntdUI;
+using MyProject.Business.Contracts;
 using MyProject.Business.Data;
 using MyProject.Business.Logging;
 using MyProject.Business.Services;
@@ -6,6 +8,7 @@ using MyProject.UI.Logging;
 using MyProject.UI.Settings;
 using System.Data;
 using System.Drawing;
+using System.Windows.Forms;
 
 namespace MyProject.UI.Forms;
 
@@ -14,36 +17,217 @@ public partial class MainForm : AntdUI.BaseForm
     private const int MaxLogLines = 200;
     private const int DefaultDataRows = 200;
 
+    // 窗体初始客户区尺寸
+    private static readonly Size InitialClientSize = new(1200, 700);
+
+    // 最小窗体尺寸
+    private static readonly Size MinimumClientSize = new(900, 600);
+
     private bool _isRunning;
     private bool _isLoadingData;
+
     private readonly ICellInfoService _cellInfoService = new CellInfoService();
 
-    // 用于记录日志中每行的起始字符索引，TrimLogLines 时用来重新应用颜色
+    // 日志颜色范围，用于日志裁剪后重新着色
     private readonly List<(int Start, int Length, Color Color)> _logStyleRanges = new();
+
+    // 布局容器
+    private TableLayoutPanel _mainLayout = null!;
+    private Panel _dataPanel = null!;
+    private TableLayoutPanel _bottomLayout = null!;
+    private Panel _reservedPanel = null!;
 
     public MainForm()
     {
         InitializeComponent();
 
-        // AutoSizeFormHelper 已移除，缩放和 DPI 由 AntdUI.BaseForm 接管
+        // 使用 DPI 缩放模式
+        AutoScaleMode = AutoScaleMode.Dpi;
+
+        // 创建全新的自适应布局
+        InitializeResponsiveLayout();
+
+        // 恢复上次窗口状态
         WindowState = AppSettings.Current.LastWindowState == FormWindowState.Maximized
             ? FormWindowState.Maximized
             : FormWindowState.Normal;
 
         UpdateRunButtonState();
+
         LogService.LogAppended += OnLogAppended;
-        LogService.Info("主窗体已加载");
-        LogService.Error("主窗体已加载");
-        LogService.Mes("主窗体已加载","");
+
 
         Shown += MainForm_Shown;
+
+        
     }
+
+    /// <summary>
+    /// 创建主窗体自适应布局
+    /// </summary>
+    private void InitializeResponsiveLayout()
+    {
+        SuspendLayout();
+
+        // ----------------------------------------
+        // 1. 主布局：上方数据表，下方操作区
+        // ----------------------------------------
+
+        _mainLayout = new TableLayoutPanel
+        {
+            Name = "mainLayout",
+            Dock = DockStyle.Fill,
+            ColumnCount = 1,
+            RowCount = 2,
+            Margin = Padding.Empty,
+            Padding = Padding.Empty,
+            BackColor = Color.Transparent
+        };
+
+        _mainLayout.ColumnStyles.Add(
+            new ColumnStyle(SizeType.Percent, 100F));
+
+        // 上方数据表占据剩余空间
+        _mainLayout.RowStyles.Add(
+            new RowStyle(SizeType.Percent, 100F));
+
+        // 下方操作区域保持固定高度
+        _mainLayout.RowStyles.Add(
+            new RowStyle(SizeType.Absolute, 200F));
+
+        // ----------------------------------------
+        // 2. 数据表区域
+        // ----------------------------------------
+
+        _dataPanel = new Panel
+        {
+            Name = "dataPanel",
+            Dock = DockStyle.Fill,
+
+            // 左侧 126，顶部 24，右侧 12，底部 16
+            Padding = new Padding(126, 50, 12, 16),
+
+            Margin = Padding.Empty,
+            BackColor = Color.Transparent
+        };
+
+        dgvData.Dock = DockStyle.Fill;
+        dgvData.Margin = Padding.Empty;
+
+        _dataPanel.Controls.Add(dgvData);
+
+        // ----------------------------------------
+        // 3. 底部布局
+        // ----------------------------------------
+
+        _bottomLayout = new TableLayoutPanel
+        {
+            Name = "bottomLayout",
+            Dock = DockStyle.Fill,
+
+            ColumnCount = 4,
+            RowCount = 1,
+
+            // 左右留白，以及上下留白
+            Padding = new Padding(12, 8, 12, 12),
+
+            Margin = Padding.Empty,
+            BackColor = Color.Transparent
+        };
+
+        // 第一列：启动按钮，固定宽度 94
+        _bottomLayout.ColumnStyles.Add(
+            new ColumnStyle(SizeType.Absolute, 94F));
+
+        // 第二列：按钮与日志之间的间距
+        _bottomLayout.ColumnStyles.Add(
+            new ColumnStyle(SizeType.Absolute, 20F));
+
+        // 第三列：日志框，占剩余空间的 79%
+        _bottomLayout.ColumnStyles.Add(
+            new ColumnStyle(SizeType.Percent, 79F));
+
+        // 第四列：预留区域，占剩余空间的 21%
+        _bottomLayout.ColumnStyles.Add(
+            new ColumnStyle(SizeType.Percent, 21F));
+
+        _bottomLayout.RowStyles.Add(
+            new RowStyle(SizeType.Percent, 100F));
+
+        // ----------------------------------------
+        // 4. 启动按钮
+        // ----------------------------------------
+
+        btnRun.Size = new Size(94, 56);
+
+        // 靠左下角
+        btnRun.Anchor = AnchorStyles.Left | AnchorStyles.Bottom;
+
+        btnRun.Margin = Padding.Empty;
+
+        // ----------------------------------------
+        // 5. 日志框
+        // ----------------------------------------
+
+        rtbLog.Dock = DockStyle.Fill;
+
+        rtbLog.Margin = Padding.Empty;
+        rtbLog.Multiline = true;
+        rtbLog.ReadOnly = true;
+        rtbLog.AutoScroll = true;
+
+        rtbLog.BackColor = Color.FromArgb(30, 30, 30);
+        rtbLog.BorderColor = Color.Gray;
+        rtbLog.ForeColor = Color.Gainsboro;
+
+        // 清除 Designer 中可能残留的测试文本
+        rtbLog.Text = string.Empty;
+
+        // ----------------------------------------
+        // 6. 右侧预留区域
+        // ----------------------------------------
+
+        _reservedPanel = new Panel
+        {
+            Name = "reservedPanel",
+            Dock = DockStyle.Fill,
+            Margin = Padding.Empty,
+            BackColor = Color.Transparent
+        };
+
+        // ----------------------------------------
+        // 7. 将控件放入布局
+        // ----------------------------------------
+
+        _bottomLayout.Controls.Add(btnRun, 0, 0);
+        _bottomLayout.Controls.Add(rtbLog, 2, 0);
+        _bottomLayout.Controls.Add(_reservedPanel, 3, 0);
+
+        _mainLayout.Controls.Add(_dataPanel, 0, 0);
+        _mainLayout.Controls.Add(_bottomLayout, 0, 1);
+
+        Controls.Add(_mainLayout);
+
+        // 设置窗体初始尺寸和最小尺寸
+        ClientSize = InitialClientSize;
+        MinimumSize = new Size(
+            MinimumClientSize.Width + (Width - ClientSize.Width),
+            MinimumClientSize.Height + (Height - ClientSize.Height));
+
+        ResumeLayout(true);
+    }
+
+    // ----------------------------------------
+    // 窗体生命周期
+    // ----------------------------------------
 
     protected override void OnFormClosing(FormClosingEventArgs e)
     {
-        AppSettings.Current.LastWindowState = WindowState == FormWindowState.Maximized
-            ? FormWindowState.Maximized
-            : FormWindowState.Normal;
+        AppSettings.Current.LastWindowState =
+            WindowState == FormWindowState.Maximized
+                ? FormWindowState.Maximized
+                : FormWindowState.Normal;
+
         AppSettings.Current.Save();
 
         base.OnFormClosing(e);
@@ -52,13 +236,19 @@ public partial class MainForm : AntdUI.BaseForm
     protected override void OnFormClosed(FormClosedEventArgs e)
     {
         LogService.LogAppended -= OnLogAppended;
+
         base.OnFormClosed(e);
     }
 
     private async void MainForm_Shown(object? sender, EventArgs e)
     {
+        
         await LoadCellInfoAsync();
     }
+
+    // ----------------------------------------
+    // 数据加载
+    // ----------------------------------------
 
     private async Task LoadCellInfoAsync()
     {
@@ -71,7 +261,8 @@ public partial class MainForm : AntdUI.BaseForm
 
         try
         {
-            CellInfoLoadResult result = await _cellInfoService.LoadAsync(DefaultDataRows);
+            CellInfoLoadResult result =
+                await _cellInfoService.LoadAsync(DefaultDataRows);
 
             if (IsDisposed)
             {
@@ -79,7 +270,23 @@ public partial class MainForm : AntdUI.BaseForm
             }
 
             BindCellInfo(result);
-            LogService.Info("数据表加载成功！");
+            // 第一组：裁剪前测试
+            LogService.Info("裁剪前：正常日志");
+            LogService.Error("裁剪前：异常日志");
+            LogService.Mes("裁剪前：MES日志", "");
+
+            // 连续输出 200 条正常日志
+            for (int i = 0; i < 200; i++)
+            {
+                LogService.Info($"测试日志 {i + 1}");
+                await Task.Delay(100);
+            }
+
+            // 第二组：裁剪后测试
+            LogService.Info("裁剪后：正常日志");
+            LogService.Error("裁剪后：异常日志");
+            LogService.Mes("裁剪后：MES日志", "");
+
         }
         catch (Exception ex)
         {
@@ -92,25 +299,28 @@ public partial class MainForm : AntdUI.BaseForm
     }
 
     /// <summary>
-    /// 将 DataTable 绑定到 AntdUI.Table。
-    /// Table 需要先构建 Columns，再设置 DataSource；表头文本取自字段注释，时间列通过 DisplayFormat 格式化。
+    /// 将 DataTable 绑定到 AntdUI.Table
     /// </summary>
     private void BindCellInfo(CellInfoLoadResult result)
     {
-        // AntdUI.Table 不会自动从 DataTable 生成列，必须手动构建 ColumnCollection
         var columns = new AntdUI.ColumnCollection();
 
         foreach (DataColumn dataColumn in result.Data.Columns)
         {
-            string header = result.ColumnComments.TryGetValue(dataColumn.ColumnName, out string? comment)
+            string header =
+                result.ColumnComments.TryGetValue(
+                    dataColumn.ColumnName,
+                    out string? comment)
                 && !string.IsNullOrWhiteSpace(comment)
-                ? comment
-                : dataColumn.ColumnName;
+                    ? comment
+                    : dataColumn.ColumnName;
 
-            var column = new AntdUI.Column(dataColumn.ColumnName, header);
+            var column = new AntdUI.Column(
+                dataColumn.ColumnName,
+                header);
 
-            // 时间列设置显示格式，补上秒
-            if (dataColumn.DataType == typeof(DateTime) || dataColumn.DataType == typeof(DateTime?))
+            if (dataColumn.DataType == typeof(DateTime)
+                || dataColumn.DataType == typeof(DateTime?))
             {
                 column.DisplayFormat = "yyyy-MM-dd HH:mm:ss";
             }
@@ -122,11 +332,18 @@ public partial class MainForm : AntdUI.BaseForm
         dgvData.DataSource = result.Data;
     }
 
+    // ----------------------------------------
+    // 启动按钮
+    // ----------------------------------------
+
     private void BtnRun_Click(object? sender, EventArgs e)
     {
         _isRunning = !_isRunning;
+
         UpdateRunButtonState();
-        LogService.Info($"主运行状态切换: {(_isRunning ? "运行中" : "启动")}");
+
+        LogService.Info(
+            $"主运行状态切换: {(_isRunning ? "运行中" : "启动")}");
     }
 
     private void UpdateRunButtonState()
@@ -134,123 +351,212 @@ public partial class MainForm : AntdUI.BaseForm
         if (_isRunning)
         {
             btnRun.Text = "运行中";
-            btnRun.Type = AntdUI.TTypeMini.Success; // 绿色
-            btnRun.BackColor = Color.Green;              // 兜底显式指定
+            btnRun.Type = AntdUI.TTypeMini.Success;
+            btnRun.BackColor = Color.Green;
         }
         else
         {
             btnRun.Text = "启动";
-            btnRun.Type = AntdUI.TTypeMini.Error;   // 红色
-            btnRun.BackColor = Color.Red;                // 兜底显式指定
+            btnRun.Type = AntdUI.TTypeMini.Error;
+            btnRun.BackColor = Color.Red;
         }
     }
 
-    // ───────────────────────── 日志显示 ─────────────────────────
+    // ----------------------------------------
+    // 日志显示
+    // ----------------------------------------
 
     private void OnLogAppended(LogEntry entry)
     {
+        if (IsDisposed || !IsHandleCreated)
+        {
+            return;
+        }
+
         if (rtbLog.InvokeRequired)
         {
-            rtbLog.BeginInvoke(new Action<LogEntry>(AppendEntryToUi), entry);
+            rtbLog.BeginInvoke(
+                new Action<LogEntry>(AppendEntryToUi),
+                entry);
+
             return;
         }
 
         AppendEntryToUi(entry);
     }
 
-    /// <summary>
-    /// 在 UI 线程追加一条日志到 AntdUI.Input。
-    /// 与 RichTextBox 的 SelectionColor 不同，Input 使用 SetStyle 按字符范围着色。
-    /// </summary>
     private void AppendEntryToUi(LogEntry entry)
     {
+        // 获取日志显示内容和颜色
         LogDisplay display = LogUiRenderer.Render(entry);
-        string textToAppend = display.Line + Environment.NewLine;
 
-        int startIndex = rtbLog.Text?.Length ?? 0;
-        rtbLog.AppendText(textToAppend);
-        rtbLog.SetStyle(startIndex, textToAppend.Length, fore: display.Color);
-        rtbLog.SetTextSelectionEnd = true; // 光标跟随到末尾
+        string textToAppend =
+            display.Line + Environment.NewLine;
 
-        _logStyleRanges.Add((startIndex, textToAppend.Length, display.Color));
+        // 记录追加前的位置
+        int startIndex = rtbLog.Text.Length;
 
+        // 创建文本配置
+        var config = new TextOpConfig
+        {
+            Fore = display.Color,
+            Redraw = true
+        };
+
+        // 追加文本时直接指定颜色
+        rtbLog.AppendText(textToAppend, config);
+
+        // 保存颜色范围，供日志裁剪后恢复
+        _logStyleRanges.Add(
+            (startIndex, textToAppend.Length, display.Color));
+
+        // 滚动到末尾
+        rtbLog.SetTextSelectionEnd = true;
+
+        // 检查日志数量
         TrimLogLines();
     }
 
-    private void ScrollLogToEnd()
-    {
-        rtbLog.SetTextSelectionEnd = true;
-    }
-
     /// <summary>
-    /// 按行数裁剪日志。AntdUI.Input 没有 RichTextBox 的 Select/SelectedText，
-    /// 这里通过截断 Text 并用保留的样式范围重新着色。
-    /// ⚠️ 此方法需要在实际环境中验证：不同 AntdUI 版本对 Text 赋值后 SetStyle 的行为可能不同。
+    /// 超过最大行数时，裁剪最早的日志
     /// </summary>
     private void TrimLogLines()
     {
-        int totalLines = rtbLog.TextTotalLine;
+        string text = rtbLog.Text;
+
+        int totalLines = text.Split('\n').Length - 1;
+
         if (totalLines <= MaxLogLines)
         {
             return;
         }
 
-        // 需要删掉的行数
         int excess = totalLines - MaxLogLines;
 
-        // 找到要保留的文本起点：按换行符计数，跳过最早的 excess 行
-        string text = rtbLog.Text ?? string.Empty;
         int cutIndex = FindCutIndex(text, excess);
-        if (cutIndex <= 0)
+
+        if (cutIndex < 0)
         {
             return;
         }
 
+        // 保留裁剪后的文本
         string keptText = text.Substring(cutIndex);
 
-        // 重新计算保留文本中每个样式范围的新起止位置
+        // 更新颜色范围，只保留未被裁剪的部分
         var newRanges = new List<(int Start, int Length, Color Color)>();
+
         foreach (var range in _logStyleRanges)
         {
-            int newStart = range.Start - cutIndex;
-            int newEnd = newStart + range.Length;
+            int rangeEnd = range.Start + range.Length;
 
-            if (newEnd <= 0)
+            // 整段日志已经被裁掉
+            if (rangeEnd <= cutIndex)
             {
-                continue; // 整段都在被裁掉的部分里
+                continue;
             }
 
-            if (newStart < 0)
-            {
-                newStart = 0;
-                newEnd = Math.Min(newEnd, keptText.Length);
-            }
+            // 计算裁剪后剩余的起始位置
+            int newStart = Math.Max(0, range.Start - cutIndex);
 
-            if (newStart < keptText.Length)
+            // 计算裁剪后剩余的长度
+            int newLength = range.Length - Math.Max(0, cutIndex - range.Start);
+
+            if (newLength > 0)
             {
-                newEnd = Math.Min(newEnd, keptText.Length);
-                newRanges.Add((newStart, newEnd - newStart, range.Color));
+                newRanges.Add(
+                    (newStart, newLength, range.Color));
             }
         }
 
+        // 替换原来的颜色记录
         _logStyleRanges.Clear();
         _logStyleRanges.AddRange(newRanges);
 
+        // 重新设置文本
         rtbLog.Text = keptText;
 
-        // 重新应用颜色
+        int length = rtbLog.Text.Length;
+
+        int[] testLengths =
+        {
+    1,
+    5,
+    10,
+    20,
+    24,
+    30,
+    50,
+    100
+};
+
+        foreach (int testLength in testLengths)
+        {
+            int start = 4400;
+
+            if (start + testLength > length)
+            {
+                continue;
+            }
+
+            bool result = rtbLog.SetStyle(
+                start,
+                testLength,
+                fore: Color.Red);
+
+            System.Diagnostics.Debug.WriteLine(
+                $"Start={start}, Length={testLength}, Result={result}");
+        }
+
+
+
+        // 恢复每段日志的颜色
         foreach (var range in _logStyleRanges)
         {
-            rtbLog.SetStyle(range.Start, range.Length, fore: range.Color);
+            int textLength = rtbLog.Text.Length;
+
+            bool validRange =
+                range.Start >= 0 &&
+                range.Length > 0 &&
+                range.Start + range.Length <= textLength;
+
+            bool result = false;
+
+            if (validRange)
+            {
+                result = rtbLog.SetStyle(
+                    range.Start,
+                    range.Length,
+                    fore: range.Color);
+            }
+
+            string actualText = validRange
+                ? rtbLog.Text.Substring(range.Start, range.Length)
+                : "索引超出范围";
+
+            System.Diagnostics.Debug.WriteLine(
+                $"Start={range.Start}, " +
+                $"Length={range.Length}, " +
+                $"TextLength={textLength}, " +
+                $"Valid={validRange}, " +
+                $"Result={result}, " +
+                $"Text={actualText}");
         }
+
+        // 滚动到末尾
+        rtbLog.SetTextSelectionEnd = true;
     }
 
-    private static int FindCutIndex(string text, int linesToSkip)
+    private static int FindCutIndex(
+        string text,
+        int linesToSkip)
     {
         int index = 0;
+
         for (int i = 0; i < linesToSkip; i++)
         {
             int next = text.IndexOf('\n', index);
+
             if (next < 0)
             {
                 return -1;
@@ -262,10 +568,11 @@ public partial class MainForm : AntdUI.BaseForm
         return index;
     }
 
-    //private void ScrollLogToEnd()
-    //{
-    //    // Input 没有 ScrollToCaret，用 SetTextSelectionEnd 让光标跟随到末尾
-    //    rtbLog.SetTextSelectionEnd = true;
-    //    rtbLog.Text = rtbLog.Text; // 触发重绘和滚动（如果 SetTextSelectionEnd 单独不生效）
-    //}
+    // ----------------------------------------
+    // 控件字段
+    // ----------------------------------------
+
+    private AntdUI.Button btnRun = null!;
+    private AntdUI.Input rtbLog = null!;
+    private AntdUI.Table dgvData = null!;
 }

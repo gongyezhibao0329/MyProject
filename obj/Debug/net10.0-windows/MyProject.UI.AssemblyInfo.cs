@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MyProject.UI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e262f26a5291e78e74827737e5dc94aa4991dad0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e635ffa52e6619944d3a4dfad26e3b7e5570c875")]
 [assembly: System.Reflection.AssemblyProductAttribute("MyProject.UI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MyProject.UI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
